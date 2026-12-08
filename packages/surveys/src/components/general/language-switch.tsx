@@ -33,7 +33,6 @@ export function LanguageSwitch({
   setFirstRender,
   hoverColor,
   borderRadius,
-  dir = "auto",
   setDir,
 }: Readonly<LanguageSwitchProps>) {
   const { t } = useTranslation();
@@ -208,10 +207,7 @@ export function LanguageSwitch({
       </button>
       {showLanguageDropdown ? (
         <div
-          className={cn(
-            "bg-survey-bg text-heading border-border absolute top-10 max-h-64 space-y-2 overflow-auto rounded-md border p-2 text-xs shadow-lg",
-            dir === "rtl" ? "left-8" : "right-8"
-          )}
+          className="bg-survey-bg text-heading border-border absolute end-8 top-10 max-h-64 space-y-2 overflow-auto rounded-md border p-2 text-xs shadow-lg"
           ref={languageDropdownRef}>
           {visibleLanguages.map((surveyLanguage) => {
             const isCurrent = isActive(surveyLanguage.language.code);
@@ -227,7 +223,7 @@ export function LanguageSwitch({
                 // "Deutsch" and "日本語" with the page language's pronunciation rules.
                 lang={surveyLanguage.language.code}
                 className={cn(
-                  "hover:bg-brand hover:text-on-brand block w-full max-w-48 truncate rounded-md p-1.5 text-left",
+                  "hover:bg-brand hover:text-on-brand block w-full max-w-48 truncate rounded-md p-1.5 text-start",
                   isCurrent && "font-semibold"
                 )}
                 onClick={() => {
